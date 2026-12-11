@@ -24,6 +24,30 @@
           "value": "确定相互重叠的移动窗口破纪录概率的渐近首项常数。猜想断言，当原始分布为次指数分布时，该常数只取决于窗口宽度。"
         }
       },
+      "review": {
+        "boundary_cases": "At the first complete window the comparison range is empty and the product law assigns the whole event probability one. The zero value at shorter sample sizes extends the sequence over a finite prefix.",
+        "correspondence": {
+          "conclusion": "For every natural window width of at least two, sample size times the strict record probability tends to the positive universal amplitude given by the factorial formula.",
+          "correspondence": "An earlier complete window ending at the paper index j starts at the Lean index obtained by subtracting the window width from j. The previous-window range and the last window therefore give exactly the source record event on the finite product space.",
+          "definitions": "Section One defines the last complete moving sum and strict records. Section Six defines the tail class by the independent two-sample convolution, and Section Seven gives the first complete window convention and factorial amplitude.",
+          "hypotheses": "An arbitrary probability law on the reals has a Lebesgue density, puts full mass on positive reals, has positive right tail, and satisfies the two-sample convolution-tail ratio criterion.",
+          "reviewer": "site-review-y3Fa153_tc8xlenWvPJ8lEQVSwdJjttWmFr3UBXFclE",
+          "scope": "The frozen goal is the joint assertion over all admissible laws and all fixed widths in Equation Seven dot Eleven, with the constant from Equation Seven dot Ten. The finite sample bound and the uniform limit in the Pareto index have their own source locations.",
+          "source_statement": "On page thirty-five Godrèche and Luck predict the leading record probability in Equation Seven dot Eleven for every fixed window width of at least two and every subexponential parent density. The introduction gives the equivalent product limit."
+        },
+        "dependencies": "The target imports Mathlib and uses probability measures, Lebesgue densities, product measures, finite sums, factorials and filter convergence. The source credits Chistyakov for the class and uses Sparre Andersen in the amplitude calculation.",
+        "domains": "The law and convolution threshold are real. Window widths and sample sizes are natural numbers, while record probabilities and the limit constant are real.",
+        "evidence": {
+          "audit_sha256": "8a9a846ce205bdbcae1401c360621e7b6baf6550548862c427c20eae9d43edc3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cb1c1a09f9cb4ffd624b598cdc5f8d55a76c7060cc062c6aaae8f9885c5fdee3"
+        },
+        "nonvacuity": "The paper treats the Pareto law with tail index one, a positive density with unbounded right tail that satisfies the subexponential criterion. Width two is included and its amplitude is three halves.",
+        "preparer": "site-publication-0836f1f5742971a9ce754ba3f0d29d6141ad56e7",
+        "reviewer": "site-review-y3Fa153_tc8xlenWvPJ8lEQVSwdJjttWmFr3UBXFclE",
+        "source_sha256": "f9853a0ac397b3d05c474aabde4bd4a5184b55bd892b75267c54f9bace7ee1fa",
+        "target_digest": "1c1de6be34cf9a82145168cd0878f12a72862761318842483ed18cde05cc79d3"
+      },
       "source": {
         "authors": [
           "Claude Godrèche",
@@ -35,7 +59,7 @@
         "revision": "0836f1f5742971a9ce754ba3f0d29d6141ad56e7",
         "sha256": "f9853a0ac397b3d05c474aabde4bd4a5184b55bd892b75267c54f9bace7ee1fa"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1c1de6be34cf9a82145168cd0878f12a72862761318842483ed18cde05cc79d3"
     }
   }
