@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-202233-4DB2-MovingAverageRecordAsymptoticsForSubexponentialLaws",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $X_1,X_2,\\ldots$ be independent and identically distributed positive real random variables whose common law has a Lebesgue density and is subexponential in the sense specified in the assumptions.\n\nFor every fixed integer $p\\ge 2$, let $Y_j=\\sum_{k=0}^{p-1}X_{j-k}$ for $j\\ge p$. For $n\\ge p$, the strict record probability is\n$$\nQ_n^{(p)}=\\Pr\\!\\left(\\bigcap_{j=p}^{n-1}\\{Y_j<Y_n\\}\\right).\n$$\nThe first complete window is counted as a record, so $Q_p^{(p)}=1$. Prove the conjectured limit\n$$\n\\lim_{n\\to\\infty} nQ_n^{(p)}=R_p,\\qquad\nR_p=\\frac{(2p-1)!}{2^{2p-2}((p-1)!)^2}.\n$$",
+          "title": "Moving-average record asymptotics for subexponential laws",
+          "value": "Determine the exact leading constant in the record probability for overlapping moving windows. The conjecture says that for subexponential parent laws this constant depends only on the window width."
+        },
+        "zh": {
+          "statement": "设 $X_1,X_2,\\ldots$ 是独立同分布的正实随机变量。它们的共同分布具有 Lebesgue 密度，并满足假设中给出的次指数条件。\n\n对任意固定整数 $p\\ge 2$，令 $Y_j=\\sum_{k=0}^{p-1}X_{j-k}$，其中 $j\\ge p$。对 $n\\ge p$，严格破纪录的概率为\n$$\nQ_n^{(p)}=\\Pr\\!\\left(\\bigcap_{j=p}^{n-1}\\{Y_j<Y_n\\}\\right).\n$$\n第一个完整窗口计作一次纪录，因此 $Q_p^{(p)}=1$。求证\n$$\n\\lim_{n\\to\\infty} nQ_n^{(p)}=R_p,\\qquad\nR_p=\\frac{(2p-1)!}{2^{2p-2}((p-1)!)^2}.\n$$",
+          "title": "次指数分布下移动平均的记录概率渐近式",
+          "value": "确定相互重叠的移动窗口破纪录概率的渐近首项常数。猜想断言，当原始分布为次指数分布时，该常数只取决于窗口宽度。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Claude Godrèche",
+          "Jean-Marc Luck"
+        ],
+        "locator": "Section Seven, subsection Four, page thirty-five, Equation Seven dot Eleven. The amplitude is given in Equation Seven dot Ten on page thirty-four. The tail class is defined by Equation Six dot Eleven on page twenty-four.",
+        "path": "README.md",
+        "prior_credit": "Godrèche and Luck formulated the universal asymptotic prediction. They credit Chistyakov for the definition of the tail class and use the Sparre Andersen theorem for the proposed amplitude.",
+        "revision": "0836f1f5742971a9ce754ba3f0d29d6141ad56e7",
+        "sha256": "f9853a0ac397b3d05c474aabde4bd4a5184b55bd892b75267c54f9bace7ee1fa"
+      },
+      "state": "preparing",
+      "target_digest": "1c1de6be34cf9a82145168cd0878f12a72862761318842483ed18cde05cc79d3"
+    }
+  }
 }
