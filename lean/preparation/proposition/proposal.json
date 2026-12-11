@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $X_1,X_2,\\ldots$ be independent and identically distributed positive real random variables whose common law has a Lebesgue density and is subexponential in the sense specified in the assumptions.",
+      "id": "parent-law",
+      "lean_fragment": "  ∀ (μ : MeasureTheory.Measure ℝ),\n    MeasureTheory.IsProbabilityMeasure μ →\n    (∃ f : ℝ → ENNReal, Measurable f ∧ μ = MeasureTheory.volume.withDensity f) →\n    μ (Set.Ioi (0 : ℝ)) = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here subexponential means that $\\bar F(t)=\\Pr(X_1>t)>0$ for every real $t$ and\n$$\n\\lim_{t\\to+\\infty}\\frac{\\Pr(X_1+X_2>t)}{\\bar F(t)}=2.\n$$\nThe sum uses two independent draws from the common law.",
+      "id": "subexponential-tail",
+      "lean_fragment": "    (∀ t : ℝ, 0 < μ (Set.Ioi t)) →\n    (let tail : ℝ → ℝ := fun t => (μ (Set.Ioi t)).toReal\n     let sumTail : ℝ → ℝ := fun t =>\n       ((μ.prod μ) {z : ℝ × ℝ | t < z.1 + z.2}).toReal\n     Filter.Tendsto (fun t => sumTail t / tail t) Filter.atTop (nhds (2 : ℝ))) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every fixed integer $p\\ge 2$, let $Y_j=\\sum_{k=0}^{p-1}X_{j-k}$ for $j\\ge p$. For $n\\ge p$, the strict record probability is",
+      "id": "complete-window-sums",
+      "lean_fragment": "    ∀ p : ℕ, 2 ≤ p →\n      let recordProbability : ℕ → ℝ := fun n =>\n        if p ≤ n then\n          (MeasureTheory.Measure.pi (fun _ : Fin n => μ)\n            {x : Fin n → ℝ |\n              let windowSum : ℕ → ℝ := fun start =>\n                Finset.sum (Finset.range p) (fun offset =>\n                  if h : start + offset < n then x ⟨start + offset, h⟩ else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every fixed integer $p\\ge 2$, let $Y_j=\\sum_{k=0}^{p-1}X_{j-k}$ for $j\\ge p$. For $n\\ge p$, the strict record probability is\n$$\nQ_n^{(p)}=\\Pr\\!\\left(\\bigcap_{j=p}^{n-1}\\{Y_j<Y_n\\}\\right).\n$$\nThe first complete window is counted as a record, so $Q_p^{(p)}=1$. Prove the conjectured limit",
+      "id": "strict-record-and-first-window",
+      "lean_fragment": "      let recordProbability : ℕ → ℝ := fun n =>\n        if p ≤ n then\n          (MeasureTheory.Measure.pi (fun _ : Fin n => μ)\n            {x : Fin n → ℝ |\n              let windowSum : ℕ → ℝ := fun start =>\n                Finset.sum (Finset.range p) (fun offset =>\n                  if h : start + offset < n then x ⟨start + offset, h⟩ else 0)\n              ∀ start : ℕ, start < n - p → windowSum start < windowSum (n - p)}).toReal\n        else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\lim_{n\\to\\infty} nQ_n^{(p)}=R_p,\\qquad\nR_p=\\frac{(2p-1)!}{2^{2p-2}((p-1)!)^2}.",
+      "id": "universal-amplitude",
+      "lean_fragment": "      let amplitude : ℝ :=\n        (Nat.factorial (2 * p - 1) : ℝ) /\n          ((2 : ℝ) ^ (2 * p - 2) * (Nat.factorial (p - 1) : ℝ) ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The first complete window is counted as a record, so $Q_p^{(p)}=1$. Prove the conjectured limit\n$$\n\\lim_{n\\to\\infty} nQ_n^{(p)}=R_p,\\qquad\nR_p=\\frac{(2p-1)!}{2^{2p-2}((p-1)!)^2}.\n$$",
+      "id": "sample-size-limit",
+      "lean_fragment": "      Filter.Tendsto (fun n => (n : ℝ) * recordProbability n) Filter.atTop (nhds amplitude)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0836f1f5742971a9ce754ba3f0d29d6141ad56e7",
+  "reading": {
+    "en": {
+      "contribution": "The formalization uses a finite product of the common law to express the strict record event. It asks for the limit of sample size times that event probability and specifies the coefficient by a factorial formula.",
+      "credit": "Claude Godrèche and Jean-Marc Luck formulated the prediction. They attribute the convolution-tail criterion to Chistyakov and obtain the coefficient from a broad-distribution calculation that uses the Sparre Andersen theorem.",
+      "motivation": "Overlapping windows share observations, so their record probabilities can differ from those of an independent sequence. The conjecture asks whether the exact leading coefficient for a fixed window width is universal across subexponential parent laws.",
+      "statement": "Let $X_1,X_2,\\ldots$ be independent and identically distributed positive real random variables whose common law has a Lebesgue density and is subexponential in the sense specified in the assumptions.\n\nFor every fixed integer $p\\ge 2$, let $Y_j=\\sum_{k=0}^{p-1}X_{j-k}$ for $j\\ge p$. For $n\\ge p$, the strict record probability is\n$$\nQ_n^{(p)}=\\Pr\\!\\left(\\bigcap_{j=p}^{n-1}\\{Y_j<Y_n\\}\\right).\n$$\nThe first complete window is counted as a record, so $Q_p^{(p)}=1$. Prove the conjectured limit\n$$\n\\lim_{n\\to\\infty} nQ_n^{(p)}=R_p,\\qquad\nR_p=\\frac{(2p-1)!}{2^{2p-2}((p-1)!)^2}.\n$$",
+      "title": "Moving-average record asymptotics for subexponential laws"
+    },
+    "zh": {
+      "contribution": "形式化以共同分布的有限乘积表示严格破纪录事件，要求样本量乘以该事件概率收敛，并以阶乘表达式指定极限常数。",
+      "credit": "Claude Godrèche 与 Jean-Marc Luck 提出了这一预测。原文将卷积尾判据归功于 Chistyakov，并在借助 Sparre Andersen 定理的展宽分布计算中得到该常数。",
+      "motivation": "相邻的移动窗口共享观测值，因此其破纪录概率可能有别于独立序列。这个猜想问的是，固定窗口宽度后，各个次指数母分布能否给出同一个精确的渐近首项系数。",
+      "statement": "设 $X_1,X_2,\\ldots$ 是独立同分布的正实随机变量。它们的共同分布具有 Lebesgue 密度，并满足假设中给出的次指数条件。\n\n对任意固定整数 $p\\ge 2$，令 $Y_j=\\sum_{k=0}^{p-1}X_{j-k}$，其中 $j\\ge p$。对 $n\\ge p$，严格破纪录的概率为\n$$\nQ_n^{(p)}=\\Pr\\!\\left(\\bigcap_{j=p}^{n-1}\\{Y_j<Y_n\\}\\right).\n$$\n第一个完整窗口计作一次纪录，因此 $Q_p^{(p)}=1$。求证\n$$\n\\lim_{n\\to\\infty} nQ_n^{(p)}=R_p,\\qquad\nR_p=\\frac{(2p-1)!}{2^{2p-2}((p-1)!)^2}.\n$$",
+      "title": "次指数分布下移动平均的记录概率渐近式"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-202233-4DB2-MovingAverageRecordAsymptoticsForSubexponentialLaws",
+  "review_scope": {
+    "boundary_cases": "At the first complete window the comparison range is empty and the product law assigns the whole event probability one. The zero value at shorter sample sizes extends the sequence over a finite prefix.",
+    "correspondence": {
+      "conclusion": "For every natural window width of at least two, sample size times the strict record probability tends to the positive universal amplitude given by the factorial formula.",
+      "correspondence": "An earlier complete window ending at the paper index j starts at the Lean index obtained by subtracting the window width from j. The previous-window range and the last window therefore give exactly the source record event on the finite product space.",
+      "definitions": "Section One defines the last complete moving sum and strict records. Section Six defines the tail class by the independent two-sample convolution, and Section Seven gives the first complete window convention and factorial amplitude.",
+      "hypotheses": "An arbitrary probability law on the reals has a Lebesgue density, puts full mass on positive reals, has positive right tail, and satisfies the two-sample convolution-tail ratio criterion.",
+      "reviewer": "site-review-y3Fa153_tc8xlenWvPJ8lEQVSwdJjttWmFr3UBXFclE",
+      "scope": "The frozen goal is the joint assertion over all admissible laws and all fixed widths in Equation Seven dot Eleven, with the constant from Equation Seven dot Ten. The finite sample bound and the uniform limit in the Pareto index have their own source locations.",
+      "source_statement": "On page thirty-five Godrèche and Luck predict the leading record probability in Equation Seven dot Eleven for every fixed window width of at least two and every subexponential parent density. The introduction gives the equivalent product limit."
+    },
+    "dependencies": "The target imports Mathlib and uses probability measures, Lebesgue densities, product measures, finite sums, factorials and filter convergence. The source credits Chistyakov for the class and uses Sparre Andersen in the amplitude calculation.",
+    "domains": "The law and convolution threshold are real. Window widths and sample sizes are natural numbers, while record probabilities and the limit constant are real.",
+    "nonvacuity": "The paper treats the Pareto law with tail index one, a positive density with unbounded right tail that satisfies the subexponential criterion. Width two is included and its amplitude is three halves.",
+    "preparer": "site-publication-0836f1f5742971a9ce754ba3f0d29d6141ad56e7",
+    "reviewer": "site-review-y3Fa153_tc8xlenWvPJ8lEQVSwdJjttWmFr3UBXFclE",
+    "source_sha256": "f9853a0ac397b3d05c474aabde4bd4a5184b55bd892b75267c54f9bace7ee1fa",
+    "target_digest": "1c1de6be34cf9a82145168cd0878f12a72862761318842483ed18cde05cc79d3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Claude Godrèche",
+      "Jean-Marc Luck"
+    ],
+    "locator": "Section Seven, subsection Four, page thirty-five, Equation Seven dot Eleven. The amplitude is given in Equation Seven dot Ten on page thirty-four. The tail class is defined by Equation Six dot Eleven on page twenty-four.",
+    "path": "README.md",
+    "prior_credit": "Godrèche and Luck formulated the universal asymptotic prediction. They credit Chistyakov for the definition of the tail class and use the Sparre Andersen theorem for the proposed amplitude.",
+    "revision": "0836f1f5742971a9ce754ba3f0d29d6141ad56e7",
+    "sha256": "f9853a0ac397b3d05c474aabde4bd4a5184b55bd892b75267c54f9bace7ee1fa"
+  },
+  "source_digest": "f9853a0ac397b3d05c474aabde4bd4a5184b55bd892b75267c54f9bace7ee1fa",
+  "sources": {
+    "README.md": {
+      "sha256": "f9853a0ac397b3d05c474aabde4bd4a5184b55bd892b75267c54f9bace7ee1fa"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (μ : MeasureTheory.Measure ℝ),\n    MeasureTheory.IsProbabilityMeasure μ →\n    (∃ f : ℝ → ENNReal, Measurable f ∧ μ = MeasureTheory.volume.withDensity f) →\n    μ (Set.Ioi (0 : ℝ)) = 1 →\n    (∀ t : ℝ, 0 < μ (Set.Ioi t)) →\n    (let tail : ℝ → ℝ := fun t => (μ (Set.Ioi t)).toReal\n     let sumTail : ℝ → ℝ := fun t =>\n       ((μ.prod μ) {z : ℝ × ℝ | t < z.1 + z.2}).toReal\n     Filter.Tendsto (fun t => sumTail t / tail t) Filter.atTop (nhds (2 : ℝ))) →\n    ∀ p : ℕ, 2 ≤ p →\n      let recordProbability : ℕ → ℝ := fun n =>\n        if p ≤ n then\n          (MeasureTheory.Measure.pi (fun _ : Fin n => μ)\n            {x : Fin n → ℝ |\n              let windowSum : ℕ → ℝ := fun start =>\n                Finset.sum (Finset.range p) (fun offset =>\n                  if h : start + offset < n then x ⟨start + offset, h⟩ else 0)\n              ∀ start : ℕ, start < n - p → windowSum start < windowSum (n - p)}).toReal\n        else 0\n      let amplitude : ℝ :=\n        (Nat.factorial (2 * p - 1) : ℝ) /\n          ((2 : ℝ) ^ (2 * p - 2) * (Nat.factorial (p - 1) : ℝ) ^ 2)\n      Filter.Tendsto (fun n => (n : ℝ) * recordProbability n) Filter.atTop (nhds amplitude)\n",
+    "state": "preparing",
+    "target_digest": "1c1de6be34cf9a82145168cd0878f12a72862761318842483ed18cde05cc79d3"
+  },
+  "target_id": "proposition"
+}
