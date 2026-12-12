@@ -32,11 +32,11 @@
         "locator": "Section Seven, subsection Four, page thirty-five, Equation Seven dot Eleven. The amplitude is given in Equation Seven dot Ten on page thirty-four. The tail class is defined by Equation Six dot Eleven on page twenty-four.",
         "path": "README.md",
         "prior_credit": "Godrèche and Luck formulated the universal asymptotic prediction. They credit Chistyakov for the definition of the tail class and use the Sparre Andersen theorem for the proposed amplitude.",
-        "revision": "0836f1f5742971a9ce754ba3f0d29d6141ad56e7",
-        "sha256": "f9853a0ac397b3d05c474aabde4bd4a5184b55bd892b75267c54f9bace7ee1fa"
+        "revision": "9ea11a7d5265850fc25e21a51e8098d908c7b857",
+        "sha256": "5a5c0cc788ca164f85e547331e0103fb5bcd2472d4d8d5c32eb0ae9142750178"
       },
       "state": "preparing",
-      "target_digest": "1c1de6be34cf9a82145168cd0878f12a72862761318842483ed18cde05cc79d3"
+      "target_digest": "21acdb562503b7c63dbd09edc140806a32627b7337b99840b4193bd08f2b258d"
     }
   }
 }
