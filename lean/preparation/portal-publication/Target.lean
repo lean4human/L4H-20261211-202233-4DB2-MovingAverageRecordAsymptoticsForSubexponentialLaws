@@ -23,4 +23,4 @@ def wishpool_target_prop : Prop :=
       let amplitude : ℝ :=
         (Nat.factorial (2 * p - 1) : ℝ) /
           ((2 : ℝ) ^ (2 * p - 2) * (Nat.factorial (p - 1) : ℝ) ^ 2)
-      Filter.Tendsto (fun n => (n : ℝ) * recordProbability n) Filter.atTop (nhds amplitude)
+      Filter.Tendsto (fun (n : ℕ) => (n : ℝ) * recordProbability n) Filter.atTop (nhds amplitude)
