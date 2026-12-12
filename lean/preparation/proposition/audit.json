@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Mass one on positive reals permits a law supported above a positive lower endpoint, as in the original Pareto example.",
+      "clause": "parent-law",
+      "conclusion": "The finite product used downstream supplies independent observations with identical marginal law for each sample size.",
+      "definitions": "A measurable nonnegative extended real density against Lebesgue measure represents the density of the continuous observations.",
+      "dependencies": "Lebesgue measure, measurable densities and finite product measures come from Mathlib. The density is an explicit hypothesis.",
+      "hypotheses": "Full measure of the open positive ray encodes almost sure positivity, and the probability-measure hypothesis gives total mass one.",
+      "nonvacuity": "The index-one Pareto density in Section Five integrates to one on the ray above one and supplies a parent law in scope.",
+      "quantifiers": "The leading universal binder ranges over every common probability law on the reals satisfying the stated properties.",
+      "scope_and_credit": "The opening section of Godrèche and Luck supplies the independent, identically distributed positive observations and common density.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Thresholds at or below zero have individual tail one because the observations are almost surely positive. The large positive threshold governs the limit.",
+      "clause": "subexponential-tail",
+      "conclusion": "The ratio of the independent sum tail to the single tail tends to two, expressing the asymptotic equivalence in the source.",
+      "definitions": "The open ray gives the strict individual tail. The two-dimensional product law assigns the tail mass to pairs whose sum exceeds the threshold.",
+      "dependencies": "The tail uses a Borel open ray, and the event for the sum is Borel because addition on the real product is continuous.",
+      "hypotheses": "Probability finiteness and strict positivity justify conversion to a positive real denominator. An eventually positive monotone right tail is positive at every finite threshold.",
+      "nonvacuity": "The index-one Pareto example has tail one up through its lower endpoint and reciprocal tail above the endpoint, and belongs to the tail class in the paper.",
+      "quantifiers": "The positivity hypothesis is pointwise for every real threshold, and the tail ratio is required as the threshold tends to positive infinity.",
+      "scope_and_credit": "The original paper explicitly cites Chistyakov for the convolution-tail criterion. This criterion supplies the mathematical meaning of subexponential.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first complete ending index the zero-based start is zero. In all compared windows every offset stays within the sample.",
+      "clause": "complete-window-sums",
+      "conclusion": "The Lean finite sum uses every appropriate coordinate once. Using sums preserves the record comparisons of averages for a positive width.",
+      "definitions": "Starting at the zero-based index obtained by subtracting the width from the ending index, the forward sum uses exactly the observations of the backward source sum.",
+      "dependencies": "The finite range and finite coordinate type come from Mathlib, and all compared windows read coordinates from the same sample.",
+      "hypotheses": "The complete-window branch supplies a sample size at least the width, so the sample admits a full window.",
+      "nonvacuity": "Width two and sample size two already produce a full window of two independent observations and require no out-of-range coordinate.",
+      "quantifiers": "For each arbitrary fixed natural width of at least two, a complete window ends at an index at least as large as the width.",
+      "scope_and_credit": "Equation One dot Six gives the complete sliding sum. Section One explains that dividing by the common positive width preserves the ordering.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At sample size equal to the width there are no predecessors. Shorter sizes use the zero extension and disappear from the eventual sample-size range.",
+      "clause": "strict-record-and-first-window",
+      "conclusion": "The real event mass is the strict record probability, with the empty conjunction giving probability one at the first complete window.",
+      "definitions": "The last start is sample size minus width. Earlier starts range from zero up to that last start exclusively and use strict inequality of sums.",
+      "dependencies": "Each window sum is a continuous function of finitely many real coordinates, and finitely many strict comparisons give a measurable event.",
+      "hypotheses": "The finite product is taken over one common probability law. Shared coordinates preserve the dependence between overlapping windows.",
+      "nonvacuity": "The first complete window gives a measurable record event of full mass for every eligible law, exemplifying the record convention.",
+      "quantifiers": "For each sample at or beyond the first complete window, every earlier complete ending index is included in the comparison.",
+      "scope_and_credit": "The event matches the strict record predicate restated at the start of Section Seven dot Three and uses the starting convention of Equation Seven dot One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For width two the coefficient is three halves, and for width three it is fifteen eighths, matching the first entries in the introduction.",
+      "clause": "universal-amplitude",
+      "conclusion": "Casting the factorials to the reals gives the positive rational coefficient in the source with its indicated numerator and denominator.",
+      "definitions": "The numerator is the factorial of twice the width minus one. The denominator is two to twice the width minus two times the square of the factorial of the width minus one.",
+      "dependencies": "The frozen expression uses natural factorials and powers in Mathlib, with real multiplication and division in the displayed ratio.",
+      "hypotheses": "The width bound places all the subtractive expressions in their intended natural ranges, where truncated subtraction agrees with ordinary subtraction.",
+      "nonvacuity": "Powers of two and factorials are strictly positive throughout the width domain, so the coefficient is finite, positive and defined.",
+      "quantifiers": "The amplitude is specified for each fixed natural width in scope and is independent of the sample size and common law.",
+      "scope_and_credit": "Godrèche and Luck obtain the amplitude using Sparre Andersen probabilities in their broad-distribution calculation. The goal uses the given formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Eventually the sample size exceeds any fixed width, so the extension below the first complete window has no effect on convergence.",
+      "clause": "sample-size-limit",
+      "conclusion": "Since the amplitude is strictly positive, asymptotic equivalence to amplitude divided by sample size is equivalent to the product limit recorded in Lean.",
+      "definitions": "The final binder is a natural sample size. Its real coercion multiplies the probability evaluated at the same natural sample size.",
+      "dependencies": "Filter convergence uses the at-top filter on natural numbers and real neighborhoods of the positive amplitude. The explicit sample-size binder fixes that filter domain.",
+      "hypotheses": "The hypotheses are the positive parent density law and the independent convolution-tail criterion, together with width at least two.",
+      "nonvacuity": "The paper includes eligible Pareto laws and finite widths. The predicted constant is positive, so the conclusion determines an actual leading term.",
+      "quantifiers": "First fix an eligible common law and one eligible width. The only variable of the asserted final limit is the natural sample size.",
+      "scope_and_credit": "The source labels the general claim a prediction in Section Seven dot Four. Its explicit large sample scope determines the frozen proposition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1bdbb7d2d0e7548040af85b66f2978c311fe7a1bfb53d558647f6f755915b578",
+  "repository": "lean4human/L4H-20261211-202233-4DB2-MovingAverageRecordAsymptoticsForSubexponentialLaws",
+  "reviewer_operation": "site-review-kR-cjr7zCHLZdFBlRe36UG3mmZ-SzXPIq4cMvuvOz-g",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Godrèche and Luck define the independent positive observations with common density, complete moving sums and strict record comparisons in Sections One and Seven. Section Six supplies the independent two-draw convolution-tail criterion. The first complete window and the factorial amplitude are given in Section Seven. Equation Seven dot Eleven predicts the leading record probability for every fixed width and subexponential law. Its positive amplitude makes the introductory product limit equivalent. The natural sample-size binder makes that limit explicit. The six clauses cover the law, tail, windows, event, amplitude and limit. The finite-sample bounds and the uniform limit in the Pareto index have independent original passages and different quantifiers.",
+  "source_digest": "5a5c0cc788ca164f85e547331e0103fb5bcd2472d4d8d5c32eb0ae9142750178",
+  "target_id": "proposition"
+}
